@@ -504,7 +504,7 @@ setup_imx219(){
             echo $CAM_DEV_NAME,$IMX219_CAM_FMT,$CAM_SUBDEV_NAME,no
 
         else
-            IMX219_CAM_FMT='[fmt:SRGGB10_1X10/640x480]'
+            IMX219_CAM_FMT='[fmt:SRGGB8_1X8/1920x1080]'
             CAM_SUBDEV=`media-ctl -d /dev/media$media_id -p -e "imx219 $name" | grep v4l-subdev | awk '{print $4}'`
             media-ctl -d /dev/media$media_id --set-v4l2 ''"\"imx219 $name\""':0 '$IMX219_CAM_FMT''
 
@@ -530,7 +530,7 @@ setup_imx219(){
 
             ln -snf $CAM_DEV $CAM_DEV_NAME
             ln -snf $CAM_SUBDEV $CAM_SUBDEV_NAME
-            v4l2-ctl -d/dev/video-imx219-cam$count -v width=640,height=480,pixelformat=RG10
+            v4l2-ctl -d/dev/video-imx219-cam$count -v width=1920,height=1080,pixelformat=RGGB
 
             #echo -e "${GREEN}CSI Camera $media_id detected${NOCOLOR}"
             #echo "    device = $CAM_DEV_NAME"
