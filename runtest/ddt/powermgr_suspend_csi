@@ -1,0 +1,9 @@
+# @name CSI capture plus suspend/resume
+# @desc Capture frames from CSI cameras using yavta while doing suspend/resume operations
+# Frames only arrive while awake, so frames = (3s + iterations * 5.5s) * 30fps (worst case)
+# @requires video/capture/*/v4l2 && power_mgr
+# @setup_requires
+
+POWERMGR_S_FUNC_CSI_SUSPEND source "common.sh"; run_processes.sh -c " csi_yavta_capture.sh -n 1800 # /opt/ltp/runltp -P $PLATFORM -f ddt/powermgr_suspend -s 'POWERMGR_S_FUNC_SIMPLE_SUSPEND ' "
+
+POWERMGR_L_STRESS_CSI_SUSPEND source "common.sh"; run_processes.sh -c " csi_yavta_capture.sh -n 17000 # /opt/ltp/runltp -P $PLATFORM -f ddt/powermgr_suspend -s 'POWERMGR_L_STRESS_SIMPLE_SUSPEND ' "
