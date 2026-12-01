@@ -1,0 +1,6 @@
+# @name Power Manager Runtime Tests for CSI
+# @desc Tests to validate that CSI driver use runtime_pm
+# @requires video/capture/*/v4l2
+# @setup_requires
+
+POWERMGR_S_FUNC_RUNTIME_CSI source 'pm_runtime.sh'; is_pm_runtime_enabled '\.(ticsi2rx|csi-bridge)/power$' || die "pm_runtime is not enabled for CSI"; is_pm_runtime_suspending_device '\.(ticsi2rx|csi-bridge)/power$' || die "pm_runtime is not suspending CSI"
