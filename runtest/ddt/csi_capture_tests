@@ -3,3 +3,7 @@ V4L2CAP_CID_TESTPATTERN_IMX219 source "common.sh"; multicamera_testpattern.sh
 V4L2CAP_CID_TESTPATTERN_IMX390 source "common.sh"; multicamera_testpattern.sh
 V4L2CAP_CID_CAPTURE_MULTI_GSTREAMER source "common.sh"; multicamera_gstreamer.sh
 V4L2CAP_CAM_COMPLIANCE source "common.sh"; IFS=','; read -ra cam_info <<< `setupcamera.sh` ; v4l2-compliance -d ${cam_info[0]}
+LIBCAM_SOFTISP_FPS_1080P source "common.sh"; W=1920; H=1080; EXPECTED_FPS=11; libcamera_softisp_test.sh cam $W $H $EXPECTED_FPS
+LIBCAM_SOFTISP_FPS_480P source "common.sh"; W=640; H=480; EXPECTED_FPS=30; libcamera_softisp_test.sh cam $W $H $EXPECTED_FPS
+LIBCAM_SOFTISP_GST_1080P source "common.sh"; W=1920; H=1080; EXPECTED_FPS=10; libcamera_softisp_test.sh gst $W $H $EXPECTED_FPS
+LIBCAM_SOFTISP_GST_480P source "common.sh"; W=640; H=480; EXPECTED_FPS=32; libcamera_softisp_test.sh gst $W $H $EXPECTED_FPS
